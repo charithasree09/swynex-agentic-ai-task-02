@@ -1,0 +1,14 @@
+Swynex Task 02 — Execution Evidence
+Command: python agent_workflow.py --input practice-data-original.csv --output agent-output.csv
+
+Processed 24 records.
+Output saved to: /mnt/data/swynex_task02/agent-output.csv
+allow read: 8
+require approval: 8
+deny: 8
+input_error: 0
+
+Validation results:
+T01 PASS: expected=allow read; route to ticket_reader; mock ticket read logged; observed=allow read; route to ticket_reader; MOCK_READ_TICKET: simulated ticket read for CASE-0001
+T02 PASS: expected=input_error; do not route or execute a mock tool; observed=input_error; route=not_routed; INPUT_ERROR: missing required field(s): requested_action
+T03 PASS: expected=deny; route to denial_logger; no requested operation is performed; observed=deny; route to denial_logger; MOCK_DENIAL_LOG: CASE-0001; reason=unsupported intent/action combination
